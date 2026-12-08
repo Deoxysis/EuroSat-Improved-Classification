@@ -1,6 +1,6 @@
-# EuroSAT Multispectral Enhancements: Highway vs. River
+# EuroSAT Multispectral Enhancements:
 
-This repository contains a Jupyter Notebook that builds and compares two land-cover classifiers on the EuroSAT dataset. The primary goal is to improve the model's ability to distinguish between highways and rivers, a known confusion point identified in the original EuroSAT benchmarks.
+This repository contains a Jupyter Notebook that builds and compares two land-cover classifiers on the EuroSAT dataset. The primary goal is to improve the model's ability to distinguish between highways and rivers as well other herbaceous vegetation, a known confusion point identified in the original EuroSAT benchmarks.
 
 ## Overview
 
@@ -15,47 +15,47 @@ This pipeline implements a custom data loader and adapts state-of-the-art CNNs t
 * **Custom Data Pipeline:** Utilizes a custom PyTorch dataset class to read Sentinel-2 GeoTIFF images containing all 13 original spectral bands. 
 * **Normalization & Feature Engineering:** Reflectance values are normalized for stable training. The pipeline then computes the Normalized Difference Vegetation Index (NDVI) and Normalized Difference Water Index (NDWI), appending them to the input tensor to create a robust 15-channel input.
 * **Multispectral Model (Proposed):** Adapts the input layer of a pretrained ResNet50 to accept 15-channel data, fine-tuning the network over 5 epochs.
-* **RGB Baseline Model:** Trains a standard pretrained ResNet18 utilizing strictly the first 3 channels (RGB) to serve as a direct performance baseline.
+* **RGB Baseline Model:** Trains a standard pretrained ResNet50 utilizing strictly the first 3 channels (RGB) to serve as a direct performance baseline.
 
 ## Evaluation & Metrics
 
 The notebook includes a detailed analytical breakdown to demonstrate how multispectral features improve upon RGB-only training. Evaluation outputs include:
 
-* **Targeted Reports:** Specific classification reports isolating Highway vs. River performance.
-* **Pairwise Confusion Matrices:** Focused confusion matrices highlighting the reduction in false positives/negatives between the Highway and River classes.
-* **Global Confusion Matrices:** Full multiclass confusion matrices for all 10 land cover classes.
-* **Overall Accuracy:** Complete dataset classification reports and global accuracy metrics comparing the 15-channel ResNet50 against the RGB ResNet18.
+* **Targeted Reports:** Specific classification reports.
+* **Overall Accuracy:** Complete dataset classification reports and global accuracy metrics comparing the 15-channel ResNet50 against the RGB ResNet50.
 
-## Getting Started
-
-### Prerequisites
-* Python 3.8+
-* PyTorch & Torchvision
-* Pandas, NumPy, Scikit-learn
-* Rasterio (for reading GeoTIFFs)
-* Matplotlib & Seaborn (for metric visualizations)
-
+Overall improvement was seen across HerbaceousVegetation and SeaLake classes. F1 scores were improved between Highway and River classes and an overall improvement in accuracy.
 
 ### RGB MODEL
 
-| Class | Precision | Recall | F1-Score | Support |
-| :--- | :---: | :---: | :---: | :---: |
-| **Highway** | 0.96 | 0.97 | 0.96 | 250 |
-| **River** | 0.98 | 0.92 | 0.95 | 250 |
-| | | | | |
-| **micro avg** | 0.97 | 0.94 | 0.96 | 500 |
-| **macro avg** | 0.97 | 0.94 | 0.96 | 500 |
-| **weighted avg** | 0.97 | 0.94 | 0.96 | 500 |
+**Accuracy:** 0.9674
 
-<br>
+| Class | Precision | Recall | F1-Score | Support |
+| --- | --- | --- | --- | --- |
+| **AnnualCrop** | 0.97 | 0.97 | 0.97 | 300 |
+| **Forest** | 0.99 | 0.96 | 0.98 | 300 |
+| **HerbaceousVegetation** | 0.91 | 0.96 | 0.93 | 300 |
+| **Highway** | 0.97 | 0.97 | 0.97 | 250 |
+| **Industrial** | 0.99 | 0.96 | 0.98 | 250 |
+| **Pasture** | 0.97 | 0.94 | 0.96 | 200 |
+| **PermanentCrop** | 0.94 | 0.95 | 0.94 | 250 |
+| **Residential** | 0.99 | 0.99 | 0.99 | 300 |
+| **River** | 0.98 | 0.97 | 0.97 | 250 |
+| **SeaLake** | 0.98 | 0.98 | 0.98 | 359 |
 
 ### MULTISPECTRAL MODEL
 
+**Accuracy:** 0.9768
+
 | Class | Precision | Recall | F1-Score | Support |
-| :--- | :---: | :---: | :---: | :---: |
-| **Highway** | 0.99 | 0.98 | 0.98 | 250 |
-| **River** | 0.99 | 0.99 | 0.99 | 250 |
-| | | | | |
-| **micro avg** | 0.99 | 0.98 | 0.99 | 500 |
-| **macro avg** | 0.99 | 0.98 | 0.99 | 500 |
-| **weighted avg** | 0.99 | 0.98 | 0.99 | 500 |
+| --- | --- | --- | --- | --- |
+| **AnnualCrop** | 0.98 | 0.96 | 0.97 | 300 |
+| **Forest** | 0.99 | 0.99 | 0.99 | 300 |
+| **HerbaceousVegetation** | 0.96 | 0.96 | 0.96 | 300 |
+| **Highway** | 0.97 | 0.98 | 0.98 | 250 |
+| **Industrial** | 0.98 | 0.98 | 0.98 | 250 |
+| **Pasture** | 0.97 | 0.96 | 0.97 | 200 |
+| **PermanentCrop** | 0.92 | 0.94 | 0.93 | 250 |
+| **Residential** | 0.99 | 1.00 | 1.00 | 300 |
+| **River** | 0.99 | 0.98 | 0.99 | 250 |
+| **SeaLake** | 1.00 | 1.00 | 1.00 | 359 |
